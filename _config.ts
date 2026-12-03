@@ -14,13 +14,15 @@ site.use(jsx());
 // Optimise and add stylesheets
 site.use(lightningCss());
 site.add("style.css");
+site.add("scripts");
 
 // Optimise SVGs
 site.use(svgo());
 site.add([".svg"]);
 
 site.use(googleFonts({
-  fonts: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap",
+  fonts:
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap",
 }));
 
 site.add([".png", ".jpg"]);

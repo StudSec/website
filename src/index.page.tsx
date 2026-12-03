@@ -101,15 +101,14 @@ const committees = [
 const googleCalendarId =
   "c_e549343504837a8adaaa6db669a128f563ada1ad2587f0c0c1f0814db2606ba7@group.calendar.google.com";
 const googleCalendarEmbed = googleCalendarId
-  ? `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(googleCalendarId)}&ctz=Europe%2FAmsterdam`
+  ? `https://calendar.google.com/calendar/embed?src=${
+    encodeURIComponent(googleCalendarId)
+  }&ctz=Europe%2FAmsterdam`
   : "https://calendar.google.com/calendar/";
 const googleCalendarSubscribe =
   "https://calendar.google.com/calendar/u/5?cid=Y19lNTQ5MzQzNTA0ODM3YThhZGFhYTZkYjY2OWExMjhmNTYzYWRhMWFkMjU4N2YwYzBjMWYwODE0ZGIyNjA2YmE3QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20";
 
 function App() {
-  let carouselIndex = 0;
-  let signupOpen = false;
-  let businessOpen = false;
   return (
     <div className="site-shell" id="home">
       {/* TOP BAR */}
@@ -139,7 +138,7 @@ function App() {
           ))}
         </nav>
         <div className="top-actions">
-          <button className="top-action" onClick={() => setSignupOpen(true)}>
+          <button className="top-action" data-open-modal="signup">
             Join us
           </button>
           <a className="top-action" href="#contact">
@@ -158,17 +157,16 @@ function App() {
 
       <main>
         {/* INTRO PAGE */}
-        <section
-          className="hero-section"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0, 75, 115, 0.3), rgba(0, 75, 115, 0.3)), url("/assets/banner.png")`,
-          }}
-        >
+        <section className="hero-section">
           <div className="hero-copy">
-            <img className="hero-logo-image" src="/assets/Logo_no_background.svg" alt="StudSec" />
+            <img
+              className="hero-logo-image"
+              src="/assets/Logo_no_background.svg"
+              alt="StudSec"
+            />
             <div className="eyebrow hero-readable">
-              <span className="status-dot" /> Student association · VU Amsterdam
-              · system online
+              <span className="status-dot" />{" "}
+              Student association · VU Amsterdam · system online
             </div>
             <h1>
               LOWERING THE BARRIER
@@ -183,7 +181,7 @@ function App() {
             <div className="hero-actions">
               <button
                 className="button button-primary"
-                onClick={() => setSignupOpen(true)}
+                data-open-modal="signup"
               >
                 Join the community <span>↗</span>
               </button>
@@ -219,7 +217,7 @@ function App() {
             </div>
             <button
               className="terminal-signup"
-              onClick={() => setSignupOpen(true)}
+              data-open-modal="signup"
             >
               Sign up <span>↗</span>
             </button>
@@ -287,19 +285,22 @@ function App() {
                 <span>STUDSEC CALENDAR</span>
                 <span>GOOGLE</span>
               </div>
-              {googleCalendarId ? (
-                <iframe
-                  title="StudSec Google Calendar"
-                  src={googleCalendarEmbed}
-                />
-              ) : (
-                <div className="calendar-setup">
-                  <strong>Calendar ready to connect</strong>
-                  <span>
-                    Add the StudSec calendar ID to load the live schedule here.
-                  </span>
-                </div>
-              )}
+              {googleCalendarId
+                ? (
+                  <iframe
+                    title="StudSec Google Calendar"
+                    src={googleCalendarEmbed}
+                  />
+                )
+                : (
+                  <div className="calendar-setup">
+                    <strong>Calendar ready to connect</strong>
+                    <span>
+                      Add the StudSec calendar ID to load the live schedule
+                      here.
+                    </span>
+                  </div>
+                )}
               <p>
                 Subscribe to stay in sync with workshops, CTFs, and community
                 events.
@@ -365,14 +366,14 @@ function App() {
             </a>
             <button
               className="community-link join-link"
-              onClick={() => setSignupOpen(true)}
+              data-open-modal="signup"
             >
               <strong>Sign up</strong>
               <span>Open the signup placeholder ↗</span>
             </button>
             <button
               className="community-link business-link"
-              onClick={() => setBusinessOpen(true)}
+              data-open-modal="business"
             >
               <strong>Business inquiries</strong>
               <span>Contact us for partnerships ↗</span>
@@ -434,38 +435,35 @@ function App() {
             </div>
             <div className="carousel-controls">
               <button
+                type="button"
                 className="round-arrow"
-                onClick={() =>
-                  setCarouselIndex(
-                    (carouselIndex + recentEvents.length - 1) %
-                      recentEvents.length,
-                  )
-                }
+                data-carousel-previous
                 aria-label="Previous event"
               >
                 ←
               </button>
-              <span>
-                {String(carouselIndex + 1).padStart(2, "0")} /{" "}
-                {String(recentEvents.length).padStart(2, "0")}
+              <span data-carousel-count>
+                01 / {String(recentEvents.length).padStart(2, "0")}
               </span>
               <button
+                type="button"
                 className="round-arrow"
-                onClick={() =>
-                  setCarouselIndex((carouselIndex + 1) % recentEvents.length)
-                }
+                data-carousel-next
                 aria-label="Next event"
               >
                 →
               </button>
             </div>
           </div>
-          <article className="carousel-feature">
-            <img src={recentEvents[carouselIndex].image} alt="" />
+          <article
+            className="carousel-feature"
+            data-carousel-items={JSON.stringify(recentEvents)}
+          >
+            <img src={recentEvents[0].image} alt="" data-carousel-image />
             <div>
               <span className="event-type">Recent event</span>
-              <h3>{recentEvents[carouselIndex].title}</h3>
-              <p>{recentEvents[carouselIndex].detail}</p>
+              <h3 data-carousel-title>{recentEvents[0].title}</h3>
+              <p data-carousel-detail>{recentEvents[0].detail}</p>
             </div>
           </article>
         </section>
@@ -478,7 +476,8 @@ function App() {
               <h2>From the shop</h2>
             </div>
             <button className="outline-button">
-              Open shop <span>↗</span>
+              Open shop <span>↗</span>{" "}
+              (<span data-cart-count aria-live="polite">0</span>)
             </button>
           </div>
           <div className="product-grid">
@@ -491,7 +490,8 @@ function App() {
                   <h3>{product.name}</h3>
                   <span>{product.price}</span>
                   <button
-                    onClick={() => setCartCount((count) => count + 1)}
+                    type="button"
+                    data-add-to-cart
                     className="add-button"
                   >
                     Add to cart <span>+</span>
@@ -516,76 +516,77 @@ function App() {
           </a>
         </section>
       </main>
-      {signupOpen && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={() => setSignupOpen(false)}
+      <div
+        className="modal-backdrop"
+        role="presentation"
+        data-modal="signup"
+        hidden
+      >
+        <section
+          className="signup-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="signup-title"
         >
-          <section
-            className="signup-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="signup-title"
-            onClick={(event) => event.stopPropagation()}
+          <button
+            type="button"
+            className="modal-close"
+            aria-label="Close signup dialog"
+            data-close-modal
           >
-            <button
-              className="modal-close"
-              aria-label="Close signup dialog"
-              onClick={() => setSignupOpen(false)}
-            >
-              ×
-            </button>
-            <p className="kicker">Membership placeholder</p>
-            <h2 id="signup-title">Sign up for StudSec.</h2>
-            <p>
-              Our full signup flow is coming soon. Membership costs{" "}
-              <strong>€5 per year</strong> and gives you access to all StudSec
-              events.
-            </p>
-            <button
-              className="button button-dark"
-              onClick={() => setSignupOpen(false)}
-            >
-              Got it <span>↗</span>
-            </button>
-          </section>
-        </div>
-      )}
-      {businessOpen && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={() => setBusinessOpen(false)}
+            ×
+          </button>
+          <p className="kicker">Membership placeholder</p>
+          <h2 id="signup-title">Sign up for StudSec.</h2>
+          <p>
+            Our full signup flow is coming soon. Membership costs{" "}
+            <strong>€5 per year</strong>{" "}
+            and gives you access to all StudSec events.
+          </p>
+          <button
+            type="button"
+            className="button button-dark"
+            data-close-modal
+          >
+            Got it <span>↗</span>
+          </button>
+        </section>
+      </div>
+      <div
+        className="modal-backdrop"
+        role="presentation"
+        data-modal="business"
+        hidden
+      >
+        <section
+          className="business-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="business-title"
         >
-          <section
-            className="business-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="business-title"
-            onClick={(event) => event.stopPropagation()}
+          <button
+            type="button"
+            className="modal-close"
+            aria-label="Close business dialog"
+            data-close-modal
           >
-            <button
-              className="modal-close"
-              aria-label="Close business dialog"
-              onClick={() => setBusinessOpen(false)}
-            >
-              ×
-            </button>
-            <p className="kicker">Business contact</p>
-            <h2 id="signup-title">Business inquiries.</h2>
-            <p>
-              Contact us for partnerships at <strong>info.at.studsec.nl</strong>
-            </p>
-            <button
-              className="button button-dark"
-              onClick={() => setBusinessOpen(false)}
-            >
-              Got it <span>↗</span>
-            </button>
-          </section>
-        </div>
-      )}
+            ×
+          </button>
+          <p className="kicker">Business contact</p>
+          <h2 id="business-title">Business inquiries.</h2>
+          <p>
+            Contact us for partnerships at <strong>info.at.studsec.nl</strong>
+          </p>
+          <button
+            type="button"
+            className="button button-dark"
+            data-close-modal
+          >
+            Got it <span>↗</span>
+          </button>
+        </section>
+      </div>
+      <script type="module" src="/scripts/interactions.js"></script>
       <footer>
         <span>© StudSec · VU Amsterdam</span>
         <span>Learn openly. Build responsibly.</span>

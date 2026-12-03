@@ -1,8 +1,26 @@
-:root { font-family: 'IBM Plex Sans', 'Trebuchet MS', sans-serif; color: #18211e; background: #dff2fd; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; font-size: 16px; }
-button, input { font: inherit; }
-button { cursor: pointer; }
+:root {
+  font-family: 'IBM Plex Sans', 'Trebuchet MS', sans-serif;
+  color: #18211e;
+  background: #dff2fd;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  font-size: 16px;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
 
 /* Events and calendar */
 .calendar-layout {
@@ -180,6 +198,9 @@ button { cursor: pointer; }
   border-bottom: 2px solid var(--line);
   text-align: center;
   background: var(--deep-blue);
+  background-image:
+    linear-gradient(rgba(0, 75, 115, 0.3), rgba(0, 75, 115, 0.3)),
+    url("/assets/banner.png");
 }
 .hero-copy {
   padding: 75px 24px 36px;
@@ -889,7 +910,7 @@ footer a {
   border-color: #4f9d69;
 }
 .whatsapp:hover {
-  background:  #63bb5b;
+  background: #63bb5b;
   border-color: #4f9d69;
   color: var(--ink);
 }
@@ -937,7 +958,6 @@ footer a {
   .board-member h3 {
     font-size: 14px;
   }
-
 }
 /* Typography and hero image treatment */
 .hero-copy h1,
@@ -1058,6 +1078,9 @@ footer a {
   place-items: center;
   padding: 24px;
   background: rgba(18, 35, 52, 0.72);
+}
+.modal-backdrop[hidden] {
+  display: none;
 }
 .signup-modal {
   position: relative;
