@@ -89,11 +89,11 @@ const recentEvents = [
 ];
 
 const committees = [
-  "Workshopcie",
-  "Infracie",
-  "Eventscie",
-  "Promocie",
-  "Scroogecie",
+  "WorkshopCie",
+  "InfraCie",
+  "EventsCie",
+  "PromoCie",
+  "ScroogeCie",
   "VUCTF team",
   "CTF team",
 ];
@@ -246,7 +246,7 @@ function App() {
         <section className="section calendar-section" id="calendar">
           <div className="section-heading">
             <div>
-              <p className="kicker">Put it on your calendar</p>
+              <p className="kicker">Put it in your calendar</p>
               <h2>What's happening</h2>
             </div>
             <a
@@ -474,28 +474,18 @@ function App() {
             <div>
               <p className="kicker">Small merch, big signal</p>
               <h2>From the shop</h2>
+              <h3>Visit an event, or reach out to the board to get your merchandise</h3>
             </div>
-            <button className="outline-button">
-              Open shop <span>↗</span>{" "}
-              (<span data-cart-count aria-live="polite">0</span>)
-            </button>
           </div>
           <div className="product-grid">
             {products.map((product) => (
               <article className="product-card" key={product.name}>
                 <div className="product-image">
-                  <img src={product.image} alt="" />
+                  <img src={product.image} alt={product.name} />
                 </div>
                 <div className="product-details">
                   <h3>{product.name}</h3>
                   <span>{product.price}</span>
-                  <button
-                    type="button"
-                    data-add-to-cart
-                    className="add-button"
-                  >
-                    Add to cart <span>+</span>
-                  </button>
                 </div>
               </article>
             ))}
@@ -536,39 +526,69 @@ function App() {
           >
             ×
           </button>
-          <p className="kicker">Membership placeholder</p>
+          <p className="kicker">Become a member.</p>
           <h2 id="signup-title">Sign up for StudSec.</h2>
-          <p>
-            Our full signup flow is coming soon. Membership costs{" "}
-            <strong>€5 per year</strong>{" "}
-            and gives you access to all StudSec events.
-          </p>
-          <button
-            type="button"
-            className="button button-dark"
-            data-close-modal
-          >
-            Got it <span>↗</span>
-          </button>
+          <form id="signup-form">
+            <label>
+              Full name
+              <input className="text-input" name="full_name" type="text" placeholder="John Doe" required></input>
+            </label>
+            <label>
+              Email
+              <input className="text-input" name="email" type="email" placeholder="johndoe@example.com"
+                     required></input>
+            </label>
+            <label>
+              Educational institute
+              <select name="educational_institute" id="educational-institute" required>
+                <option value="VU Amsterdam (Vrije Universiteit Amsterdam)">VU Amsterdam (Vrije Universiteit Amsterdam)
+                </option>
+                <option value="UvA (Universiteit van Amsterdam)">UvA (Universiteit van Amsterdam)</option>
+                <option value="HvA (Hogeschool van Amsterdam)">HvA (Hogeschool van Amsterdam)</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label id="student-number-block">
+              Student number
+              <input className="text-input" name="student_number" type="text" placeholder="1234567" required></input>
+            </label>
+            <p>At StudSec, we value your privacy. Before each event, we kindly ask attendees for permission to take
+              photographs for social media promotions.</p>
+            <label>
+              <input className="consent-radio" name="permission_to_post_pictures" type="radio" value="true" required/>
+              Yes, I consent to having pictures of me on social media.
+            </label>
+            <label>
+              <input className="consent-radio" name="permission_to_post_pictures" type="radio" value="false" required/>
+              No, I do not consent to having any pictures of me on social media.
+            </label>
+            <div id="error-message" className="error-message" style="display:none;"></div>
+            <button
+                type="submit"
+                className="button button-dark"
+            >
+              Sign up <span>↗</span>
+            </button>
+          </form>
         </section>
       </div>
       <div
-        className="modal-backdrop"
-        role="presentation"
-        data-modal="business"
-        hidden
+          className="modal-backdrop"
+          role="presentation"
+          data-modal="business"
+          hidden
       >
         <section
-          className="business-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="business-title"
+            className="business-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="business-title"
         >
           <button
-            type="button"
-            className="modal-close"
-            aria-label="Close business dialog"
-            data-close-modal
+              type="button"
+              className="modal-close"
+              aria-label="Close business dialog"
+              data-close-modal
           >
             ×
           </button>
@@ -586,7 +606,7 @@ function App() {
           </button>
         </section>
       </div>
-      <script type="module" src="/scripts/interactions.js"></script>
+      <script type="module" src="scripts/interactions.js"></script>
       <footer>
         <span>© StudSec · VU Amsterdam</span>
         <span>Learn openly. Build responsibly.</span>
